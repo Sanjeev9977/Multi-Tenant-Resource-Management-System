@@ -1,0 +1,33 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:h2:mem:masterdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: san
+    password: root123
+
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        multiTenancy: SCHEMA
+        multi_tenant_connection_provider: com.example.multitenant.config.SchemaBasedMultiTenantConnectionProvider
+        tenant_identifier_resolver: com.example.multitenant.config.CurrentTenantIdentifierResolverImpl
+        hbm2ddl.create_constraint: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8081
+multitenancy:
+   default-tenant: masterdb
+ 
